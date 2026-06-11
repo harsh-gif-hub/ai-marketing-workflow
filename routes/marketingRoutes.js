@@ -9,7 +9,7 @@ const Order = require('../models/Order');
 
 const router = express.Router();
 const OLLAMA_BASE_URL = process.env.OLLAMA_BASE_URL || 'http://localhost:11434';
-const OLLAMA_MODEL = process.env.OLLAMA_MODEL || 'llama3.1:8b';
+const OLLAMA_MODEL = process.env.OLLAMA_MODEL || 'llama3.2:3b';
 
 const isValidObjectId = (id) => mongoose.Types.ObjectId.isValid(id);
 
@@ -233,6 +233,49 @@ router.get('/campaigns', async (req, res) => {
   } catch (error) {
     return res.status(500).json({
       message: 'Failed to fetch campaigns.',
+      error: error.message,
+    });
+  }
+});
+
+router.patch('/campaigns/:campaignId/send', async (req, res) => {
+  try {
+    const { campaignId } = req.params;
+    const { approvedBy } = req.body;
+
+    if (!isValidObjectId(campaignId)) {
+      return res.status(400).json({ message: 'A valid campaignId is required.' });
+    }
+
+    if (approvedBy && !isValidObjectId(approvedBy)) {
+      return res.status(400).json({ message: 'approvedBy must be a valid user id when provided.' });
+    }
+
+    const now = new Date();
+    const campaign = await Campaign.findByIdAndUpdate(
+      campaignId,
+      {
+        status: 'Sent',
+        approvedBy: approvedBy || null,
+        approvedAt: now,
+        sentAt: now,
+      },
+      {
+        new: true,
+        runValidators: true,
+      }
+    )
+      .populate('targetUser', 'name firstName lastName email phone')
+      .populate('relatedOrder');
+
+    if (!campaign) {
+      return res.status(404).json({ message: 'Campaign not found.' });
+    }
+
+    return res.json(campaign);
+  } catch (error) {
+    return res.status(500).json({
+      message: 'Failed to approve and send campaign.',
       error: error.message,
     });
   }

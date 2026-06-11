@@ -3,12 +3,12 @@ const dotenv = require('dotenv');
 const express = require('express');
 const mongoose = require('mongoose');
 
-const marketingRoutes = require('./routes/marketingRoutes');
-
 dotenv.config();
 
+const marketingRoutes = require('./routes/marketingRoutes');
+
 const app = express();
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 5050;
 const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/ai-marketing-workflow';
 
 app.use(cors());
