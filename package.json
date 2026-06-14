@@ -7,7 +7,9 @@
     "start": "node server.js",
     "dev": "nodemon server.js",
     "seed": "node scripts/seedDemoData.js",
+    "seed:inventory": "node scripts/seedInventoryData.js",
     "test:backend": "node scripts/testBackend.js",
+    "test:procurement": "node scripts/testProcurement.js",
     "dev:client": "npm --prefix client run dev",
     "build:client": "npm --prefix client run build"
   },

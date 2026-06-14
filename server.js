@@ -6,6 +6,7 @@ const mongoose = require('mongoose');
 dotenv.config();
 
 const marketingRoutes = require('./routes/marketingRoutes');
+const procurementRoutes = require('./routes/procurementRoutes');
 
 const app = express();
 const PORT = process.env.PORT || 5050;
@@ -22,6 +23,7 @@ app.get('/api/health', (req, res) => {
 });
 
 app.use('/api/marketing', marketingRoutes);
+app.use('/api/procurement', procurementRoutes);
 
 mongoose
   .connect(MONGODB_URI)
