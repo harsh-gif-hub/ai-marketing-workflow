@@ -3,6 +3,7 @@ import { BarChart3, RefreshCw } from 'lucide-react';
 
 import CampaignGenerator from './components/CampaignGenerator.jsx';
 import MarketingDashboard from './components/MarketingDashboard.jsx';
+import ProcurementDashboard from './components/ProcurementDashboard.jsx';
 import { fetchCampaigns } from './services/marketingApi.js';
 
 function App() {
@@ -62,6 +63,7 @@ function App() {
           isLoading={isLoading}
           onCampaignUpdated={loadCampaigns}
         />
+        <ProcurementDashboard />
       </div>
     </main>
   );
