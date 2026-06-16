@@ -6,6 +6,7 @@ const mongoose = require('mongoose');
 dotenv.config();
 
 const marketingRoutes = require('./routes/marketingRoutes');
+const storefrontRoutes = require('./routes/storefrontRoutes');
 const procurementRoutes = require('./routes/procurementRoutes');
 
 const app = express();
@@ -23,6 +24,7 @@ app.get('/api/health', (req, res) => {
 });
 
 app.use('/api/marketing', marketingRoutes);
+app.use('/api/storefront', storefrontRoutes);
 app.use('/api/procurement', procurementRoutes);
 
 mongoose
