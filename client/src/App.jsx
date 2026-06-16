@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { BarChart3, RefreshCw } from 'lucide-react';
-
+import VendorDashboard from './components/VendorDashboard.jsx';
 import CampaignGenerator from './components/CampaignGenerator.jsx';
 import MarketingDashboard from './components/MarketingDashboard.jsx';
 import ProcurementDashboard from './components/ProcurementDashboard.jsx';
@@ -66,6 +66,7 @@ function App() {
           onCampaignUpdated={loadCampaigns}
         />
         <ProcurementDashboard />
+<VendorDashboard />
       </div>
     </main>
   );
