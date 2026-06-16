@@ -2,10 +2,21 @@ const mongoose = require('mongoose');
 
 const orderItemSchema = new mongoose.Schema(
   {
+    product: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Product',
+      default: null,
+      index: true,
+    },
     productName: {
       type: String,
       trim: true,
       required: true,
+    },
+    sku: {
+      type: String,
+      trim: true,
+      default: '',
     },
     category: {
       type: String,
@@ -20,6 +31,39 @@ const orderItemSchema = new mongoose.Schema(
     price: {
       type: Number,
       min: 0,
+      required: true,
+    },
+  },
+  {
+    _id: false,
+  }
+);
+
+const warehouseAllocationSchema = new mongoose.Schema(
+  {
+    product: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Product',
+      default: null,
+    },
+    sku: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+    productName: {
+      type: String,
+      trim: true,
+      required: true,
+    },
+    quantity: {
+      type: Number,
+      min: 1,
+      required: true,
+    },
+    warehouseCode: {
+      type: String,
+      trim: true,
       required: true,
     },
   },
@@ -53,6 +97,38 @@ const orderSchema = new mongoose.Schema(
       type: String,
       enum: ['Pending', 'Paid', 'Fulfilled', 'Cancelled', 'Refunded'],
       default: 'Paid',
+    },
+    customerSnapshot: {
+      firstName: {
+        type: String,
+        trim: true,
+        default: '',
+      },
+      lastName: {
+        type: String,
+        trim: true,
+        default: '',
+      },
+      name: {
+        type: String,
+        trim: true,
+        default: '',
+      },
+      email: {
+        type: String,
+        trim: true,
+        lowercase: true,
+        default: '',
+      },
+      phone: {
+        type: String,
+        trim: true,
+        default: '',
+      },
+    },
+    warehouseAllocations: {
+      type: [warehouseAllocationSchema],
+      default: [],
     },
     purchasedAt: {
       type: Date,
