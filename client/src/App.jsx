@@ -6,6 +6,7 @@ import MarketingDashboard from './components/MarketingDashboard.jsx';
 import ProcurementDashboard from './components/ProcurementDashboard.jsx';
 import StorefrontWorkflow from './components/StorefrontWorkflow.jsx';
 import { fetchCampaigns } from './services/marketingApi.js';
+import TicketTriageComponent from './components/TicketTriageComponent.jsx';
 
 function App() {
   const [campaigns, setCampaigns] = useState([]);
@@ -66,7 +67,8 @@ function App() {
           onCampaignUpdated={loadCampaigns}
         />
         <ProcurementDashboard />
-<VendorDashboard />
+        <VendorDashboard />
+        <TicketTriageComponent />
       </div>
     </main>
   );
