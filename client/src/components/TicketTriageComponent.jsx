@@ -22,7 +22,7 @@ const TicketTriageComponent = () => {
     setIsLoading(true);
 
     // Pull base URL target from settings, default to localhost API target gateway
-    const backendBaseUrl = process.env.REACT_APP_BACKEND_API_URL || 'http://localhost:8000';
+    const backendBaseUrl = (typeof process !== 'undefined' && process.env ? process.env.REACT_APP_BACKEND_API_URL : null) || import.meta.env.VITE_TICKET_API_URL || 'http://localhost:8000';
     const endpointTarget = `${backendBaseUrl}/api/v1/tickets/triage`;
 
     try {
