@@ -15,10 +15,16 @@ router = APIRouter(
     tags=["Tickets Workflow Automation"]
 )
 
-# Initialize MongoDB Connection (using an env variable with a local fallback)
-MONGO_URI = os.getenv("MONGO_URI", "mongodb://localhost:27017")
-db_client = MongoClient(MONGO_URI)
-db = db_client[os.getenv("MONGO_DB_NAME", "ecommerce_db")]
+# Initialize MongoDB Connection (using standard project MONGODB_URI)
+MONGODB_URI = os.getenv("MONGODB_URI", "mongodb://127.0.0.1:27017/ai-marketing-workflow")
+db_client = MongoClient(MONGODB_URI)
+
+# Extract database name from connection string if present (default to 'ai-marketing-workflow')
+db_name = "ai-marketing-workflow"
+if "/" in MONGODB_URI.split("://")[-1]:
+    db_name = MONGODB_URI.split("/")[-1].split("?")[0] or "ai-marketing-workflow"
+
+db = db_client[db_name]
 
 class TicketTriageRequest(BaseModel):
     ticket_id: str = Field(..., description="ObjectId reference string to the shared tickets collection")
