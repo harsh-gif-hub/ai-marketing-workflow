@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 import { BarChart3, RefreshCw } from 'lucide-react';
-
+import VendorDashboard from './components/VendorDashboard.jsx';
 import CampaignGenerator from './components/CampaignGenerator.jsx';
 import MarketingDashboard from './components/MarketingDashboard.jsx';
 import ProcurementDashboard from './components/ProcurementDashboard.jsx';
+import StorefrontWorkflow from './components/StorefrontWorkflow.jsx';
 import { fetchCampaigns } from './services/marketingApi.js';
 
 function App() {
@@ -35,10 +36,10 @@ function App() {
           <div className="min-w-0">
             <div className="flex items-center gap-2 text-sm font-semibold text-teal">
               <BarChart3 className="h-4 w-4" />
-              Marketing Operations
+              Shared Workflow Dashboard
             </div>
             <h1 className="mt-1 text-2xl font-semibold tracking-normal sm:text-3xl">
-              AI Campaign Review
+              Workflow Review Console
             </h1>
           </div>
           <button
@@ -47,7 +48,7 @@ function App() {
             onClick={loadCampaigns}
           >
             <RefreshCw className="h-4 w-4" />
-            Refresh
+            Refresh Campaigns
           </button>
         </header>
 
@@ -57,6 +58,7 @@ function App() {
           </div>
         ) : null}
 
+        <StorefrontWorkflow />
         <CampaignGenerator onCampaignCreated={loadCampaigns} />
         <MarketingDashboard
           campaigns={campaigns}
@@ -64,6 +66,7 @@ function App() {
           onCampaignUpdated={loadCampaigns}
         />
         <ProcurementDashboard />
+<VendorDashboard />
       </div>
     </main>
   );

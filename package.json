@@ -8,7 +8,10 @@
     "dev": "nodemon server.js",
     "seed": "node scripts/seedDemoData.js",
     "seed:inventory": "node scripts/seedInventoryData.js",
+    "seed:storefront": "node scripts/seedStorefrontData.js",
     "test:backend": "node scripts/testBackend.js",
+    "test:storefront": "node scripts/testStorefront.js",
+    "test:storefront:api": "node scripts/testStorefrontApi.js",
     "test:procurement": "node scripts/testProcurement.js",
     "dev:client": "npm --prefix client run dev",
     "build:client": "npm --prefix client run build"
