@@ -1,6 +1,5 @@
 import os
 from crewai import Agent, Task, Crew
-from crewai.llm import LLM
 
 class TicketAgentService:
     @staticmethod
@@ -13,13 +12,6 @@ class TicketAgentService:
         if not gemini_key:
             raise ValueError("GEMINI_API_KEY environment variable is missing.")
 
-        # Initialize the high-performance Gemini 3.5 Flash block
-        gemini_35_flash_brain = LLM(
-            model="google/gemini-3.5-flash",
-            api_key=gemini_key,
-            temperature=0.2
-        )
-
         # Read the policy into native Python memory for instant cross-referencing
         policy_content = ""
         if os.path.exists('company_policy.txt'):
@@ -28,12 +20,15 @@ class TicketAgentService:
         else:
             policy_content = "Standard return policy: Items can be returned within 30 days if damaged or incorrect."
 
+        # UPDATED: Using the definitive Gemini 3.5 Flash model path for CrewAI string routing
+        model_string = "gemini/gemini-3.5-flash"
+
         # --- OPTIMIZED AI AGENT CLUSTER ---
         triage_agent = Agent(
             role="Customer Support Triage Specialist",
             goal="Quickly analyze the incoming complaint, extract core facts, and assess user sentiment.",
             backstory="You are a sharp customer service assistant trained to spot system failures and high-frustration escalations.",
-            llm=gemini_35_flash_brain,
+            llm=model_string,
             verbose=False,
             allow_delegation=False
         )
@@ -42,7 +37,7 @@ class TicketAgentService:
             role="E-commerce Logistics and Compliance Specialist",
             goal="Match the issue against company policies and assign a definitive operational tag or escalate.",
             backstory="You handle strict rule compliance. If an issue is ambiguous, highly hostile, or falls outside standard policy definitions, you immediately pass it to human management.",
-            llm=gemini_35_flash_brain,
+            llm=model_string,
             verbose=False,
             allow_delegation=False
         )
