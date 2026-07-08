@@ -1,4 +1,5 @@
 import os
+import uvicorn
 from fastapi import APIRouter, HTTPException, status, FastAPI
 from pydantic import BaseModel, Field
 from bson import ObjectId
@@ -8,6 +9,11 @@ from starlette.concurrency import run_in_threadpool  # <-- CRITICAL IMPORT FOR T
 from pymongo import MongoClient  # <-- Added for database synchronization
 from services.ticket_agent_service import TicketAgentService
 
+if __name__ == "__main__":
+    # Render passes the port dynamically as an environment variable. 
+    # Fallback to 8000 for local development.
+    port = int(os.environ.get("PORT", 8000))
+    uvicorn.run("routes.tickets_router:app", host="0.0.0.0", port=port, reload=True)
 app = FastAPI(title="E-commerce Tickets Workflow Gateway")
 
 router = APIRouter(
