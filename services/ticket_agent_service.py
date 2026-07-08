@@ -1,5 +1,6 @@
 import os
-from crewai import Agent, Task, Crew, LLM
+from crewai import Agent, Task, Crew
+from crewai.llm import LLM
 
 class TicketAgentService:
     @staticmethod
